@@ -299,6 +299,12 @@ A local environment with:
 docker compose up --build -d
 ```
 
+To debug on `localhost:9229`:
+
+```bash
+docker compose -f compose.yml -f compose.debug.yaml up --build
+```
+
 Mock AWS resources can be created when Floci starts up by editing the scripts in `./compose/floci/start.d/`.
 MongoDB records can also be created when Mongo starts by editing the scripts in `./compose/mongo/`.
 

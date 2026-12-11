@@ -237,7 +237,7 @@ scripts will pick it up via Node's `--env-file-if-exists=.env`:
 
 ```bash
 # server:watch
-node --watch --inspect=0.0.0.0 --env-file-if-exists=.env ./src
+node --watch --inspect=127.0.0.1:9229 --env-file-if-exists=.env ./src
 ```
 
 Example `.env`:

@@ -1,0 +1,13 @@
+services:
+  aice-triage-automation:
+    command:
+      [
+        'node',
+        '--inspect-brk=0.0.0.0:9229',
+        '--env-file-if-exists=.env',
+        './src'
+      ]
+    environment:
+      AWS_EMF_ENVIRONMENT: Local
+    ports:
+      - '127.0.0.1:9229:9229'
