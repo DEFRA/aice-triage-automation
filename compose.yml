@@ -4,7 +4,7 @@ services:
   floci:
     image: hectorvent/floci:latest-aws
     ports:
-      - '4566:4566'
+      - '127.0.0.1:4566:4566'
     env_file:
       - 'compose/aws.env'
     environment:
@@ -17,7 +17,7 @@ services:
   redis:
     image: redis:7.2.3-alpine3.18
     ports:
-      - '6379:6379'
+      - '127.0.0.1:6379:6379'
     networks:
       - cdp-tenant
 
@@ -26,7 +26,7 @@ services:
     networks:
       - cdp-tenant
     ports:
-      - '27017:27017'
+      - '127.0.0.1:27017:27017'
     volumes:
       - ./compose/mongo:/docker-entrypoint-initdb.d:ro
       - mongodb-data:/data
@@ -44,7 +44,7 @@ services:
       context: .
       target: development
     ports:
-      - '3001:3001'
+      - '127.0.0.1:3001:3001'
     links:
       - 'floci:floci'
       - 'mongodb:mongodb'
